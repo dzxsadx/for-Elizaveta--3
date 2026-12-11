@@ -217,38 +217,38 @@
       const minDim = Math.min(WIDTH, HEIGHT);
       orbitParticles = Array.from({ length: isMobile ? 95 : 140 }, () => ({
         angle: Math.random() * Math.PI * 2,
-        radius: minDim * (0.34 + Math.random() * 0.18),
-        yOffset: (Math.random() - 0.5) * minDim * 0.55,
+        radius: isMobile ? WIDTH * (0.48 + Math.random() * 0.24) : minDim * (0.34 + Math.random() * 0.18),
+        yOffset: isMobile ? (Math.random() - 0.5) * WIDTH * 0.72 : (Math.random() - 0.5) * minDim * 0.55,
         speed: (0.014 + Math.random() * 0.02) * (Math.random() < 0.5 ? -1 : 1),
         size: 1.8 + Math.random() * 2.2,
         tilt: (Math.random() - 0.5) * 0.84
       }));
 
-      // 5. Тексты: добавили межбуквенный и межстрочный воздух + обновили текст на 2 слайде
+      // 5. Тексты: сделали крупнее и шире, а также вытянули буквы по высоте (heightMult: 1.45), чтобы они не казались приплюснутыми
       textPoints = [];
       caption2Points = [];
 
       if (isMobile) {
-        build3DTextLine("ЕЛИЗАВЕТА,", 0.78, 1.05, -HEIGHT * 0.39, textPoints, 0.0, 9);
-        build3DTextLine("ТЫ МОЯ МЕЛОДИЯ", 0.92, 1.05, -HEIGHT * 0.285, textPoints, 0.06, 8);
-        build3DTextLine("ТЫ ТА, РАДИ КОТОРОЙ", 0.94, 1.05, -HEIGHT * 0.155, textPoints, 0.12, 7);
-        build3DTextLine("БЬЁТСЯ МОЁ СЕРДЦЕ", 0.94, 1.05, -HEIGHT * 0.05, textPoints, 0.18, 7);
+        build3DTextLine("ЕЛИЗАВЕТА,", 1.24, 1.45, -HEIGHT * 0.395, textPoints, 0.0, 7);
+        build3DTextLine("ТЫ МОЯ МЕЛОДИЯ", 1.42, 1.45, -HEIGHT * 0.285, textPoints, 0.06, 6);
+        build3DTextLine("ТЫ ТА, РАДИ КОТОРОЙ", 1.46, 1.45, -HEIGHT * 0.155, textPoints, 0.12, 5);
+        build3DTextLine("БЬЁТСЯ МОЁ СЕРДЦЕ", 1.46, 1.45, -HEIGHT * 0.045, textPoints, 0.18, 5);
 
-        build3DTextLine("ЛЮБИМАЯ,", 0.72, 1.05, HEIGHT * 0.20, caption2Points, 0.0, 9);
-        build3DTextLine("ВСЕ МОИ МЫСЛИ", 0.88, 1.05, HEIGHT * 0.305, caption2Points, 0.08, 8);
-        build3DTextLine("ТОЛЬКО О ТЕБЕ", 0.88, 1.05, HEIGHT * 0.41, caption2Points, 0.16, 8);
+        build3DTextLine("ЛЮБИМАЯ,", 1.15, 1.45, HEIGHT * 0.20, caption2Points, 0.0, 7);
+        build3DTextLine("ВСЕ МОИ МЫСЛИ", 1.38, 1.45, HEIGHT * 0.31, caption2Points, 0.08, 6);
+        build3DTextLine("ТОЛЬКО О ТЕБЕ", 1.38, 1.45, HEIGHT * 0.42, caption2Points, 0.16, 6);
       } else {
-        build3DTextLine("ЕЛИЗАВЕТА, ТЫ МОЯ МЕЛОДИЯ", 0.95, 1.25, -HEIGHT * 0.37, textPoints, 0.0, 7);
-        build3DTextLine("ТЫ ТА, РАДИ КОТОРОЙ БЬЁТСЯ МОЁ СЕРДЦЕ", 0.96, 1.28, -HEIGHT * 0.19, textPoints, 0.10, 6);
-        build3DTextLine("ЛЮБИМАЯ, ВСЕ МОИ МЫСЛИ ТОЛЬКО О ТЕБЕ", 0.95, 1.28, HEIGHT * 0.40, caption2Points, 0.0, 7);
+        build3DTextLine("ЕЛИЗАВЕТА, ТЫ МОЯ МЕЛОДИЯ", 1.15, 1.45, -HEIGHT * 0.37, textPoints, 0.0, 7);
+        build3DTextLine("ТЫ ТА, РАДИ КОТОРОЙ БЬЁТСЯ МОЁ СЕРДЦЕ", 1.18, 1.48, -HEIGHT * 0.19, textPoints, 0.10, 6);
+        build3DTextLine("ЛЮБИМАЯ, ВСЕ МОИ МЫСЛИ ТОЛЬКО О ТЕБЕ", 1.16, 1.48, HEIGHT * 0.40, caption2Points, 0.0, 7);
       }
 
       // 6. 3D-скрипка и смычок
       violinPoints = [];
       bowPoints = [];
 
-      VIOLIN_SCALE = isMobile ? WIDTH * 0.43 : minDim * 0.38;
-      const VIOLIN_STRETCH_X = isMobile ? 1.25 : 1.48;
+      VIOLIN_SCALE = isMobile ? WIDTH * 0.48 : minDim * 0.38;
+      const VIOLIN_STRETCH_X = isMobile ? 1.32 : 1.48;
       const violinYShift = isMobile ? HEIGHT * 0.25 : HEIGHT * 0.24;
       const violinXShift = isMobile ? -WIDTH * 0.06 : -WIDTH * 0.04;
       const angV = 0.36;
@@ -426,15 +426,15 @@
         }
       }
 
-      // 7. 3D-сердце
+      // 7. Крупное 3D-сердце (растянули на мобильном с 0.35 до 0.50 ширины экрана)
       heartPoints = [];
-      SCALE = isMobile ? WIDTH * 0.35 : minDim * 0.32;
-      const yLevels = isMobile ? 28 : 34;
+      SCALE = isMobile ? WIDTH * 0.50 : minDim * 0.34;
+      const yLevels = isMobile ? 32 : 34;
 
       for (let iy = 0; iy < yLevels; iy++) {
         const y = -1.05 + 2.30 * (iy / (yLevels - 1));
         const ring = [];
-        const scanSteps = 140;
+        const scanSteps = 150;
         for (let ia = 0; ia < scanSteps; ia++) {
           const theta = (ia / scanSteps) * Math.PI * 2;
           const cosT = Math.cos(theta);
@@ -457,7 +457,7 @@
 
         if (ring.length > 2) {
           const filtered = [ring[0]];
-          const minDist = SCALE * (isMobile ? 0.115 : 0.092);
+          const minDist = SCALE * (isMobile ? 0.098 : 0.090);
           for (let i = 1; i < ring.length; i++) {
             const dx = ring[i][0] - filtered[filtered.length - 1][0];
             const dz = ring[i][2] - filtered[filtered.length - 1][2];
@@ -658,7 +658,7 @@
         const heartElapsed = elapsed - TOTAL_INTRO;
         const heartAppear = Math.min(1.0, heartElapsed / 1.1);
         const easeH = 1.0 - (1.0 - heartAppear) ** 3;
-        const heartCenterY = isMobile ? HEIGHT * 0.38 : HEIGHT / 2 - 60;
+        const heartCenterY = isMobile ? HEIGHT * 0.36 : HEIGHT / 2 - 60;
 
         for (const fh2 of fallingHearts2) {
           fh2.y += fh2.speedY;
@@ -812,8 +812,8 @@
 
         if (kind === 0) {
           fontSize = isMobile
-            ? Math.max(4, Math.min(7, Math.round(6 * persp)))
-            : Math.max(8, Math.min(14, Math.round(11 * persp)));
+            ? Math.max(5, Math.min(8, Math.round(7 * persp)))
+            : Math.max(9, Math.min(16, Math.round(12 * persp)));
           val = Math.min(1.0, alphaMult * 1.15);
           isBold = false;
         } else if (kind === 1) {
@@ -826,7 +826,7 @@
         } else {
           depthNorm = Math.max(0.0, Math.min(1.0, (190.0 - rz) / 380.0));
           fontSize = isMobile
-            ? Math.max(9, Math.min(20, Math.round(14 * persp * 1.15)))
+            ? Math.max(11, Math.min(24, Math.round(16 * persp * 1.25)))
             : Math.max(14, Math.min(34, Math.round(20 * persp * 1.25)));
           val = Math.min(1.0, (0.32 + depthNorm * 0.68) * alphaMult);
           isBold = true;
